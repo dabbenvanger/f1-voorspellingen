@@ -1,0 +1,143 @@
+{
+  "source": "https://inmotion.dhl/en/formula-1/fastest-pit-stop-award",
+  "season": 2026,
+  "fetchedAt": "2026-12-08T08:27:14+00:00",
+  "seasonFastest": [
+    {
+      "team": "Racing Bulls",
+      "driver": "Liam Lawson",
+      "duration": 1.91,
+      "country": "QA",
+      "circuit": "Lusail International Circuit",
+      "abbr": "QAT",
+      "event": "FORMULA 1 QATAR AIRWAYS QATAR GRAND PRIX 2026"
+    },
+    {
+      "team": "Williams",
+      "driver": "Alexander Albon",
+      "duration": 1.95,
+      "country": "AE",
+      "circuit": "Yas Marina Circuit",
+      "abbr": "ABU",
+      "event": "FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026"
+    },
+    {
+      "team": "Racing Bulls",
+      "driver": "Arvid Lindblad",
+      "duration": 1.99,
+      "country": "HU",
+      "circuit": "Hungaroring",
+      "abbr": "HUN",
+      "event": "FORMULA 1 AWS HUNGARIAN GRAND PRIX 2026"
+    },
+    {
+      "team": "Ferrari",
+      "driver": "Lewis Hamilton",
+      "duration": 2,
+      "country": "JP",
+      "circuit": "Suzuka Circuit",
+      "abbr": "JAP",
+      "event": "FORMULA 1 ARAMCO JAPANESE GRAND PRIX 2026"
+    },
+    {
+      "team": "Racing Bulls",
+      "driver": "Arvid Lindblad",
+      "duration": 2.03,
+      "country": "AT",
+      "circuit": "Red Bull Ring",
+      "abbr": "AUT",
+      "event": "FORMULA 1 LENOVO AUSTRIAN GRAND PRIX 2026"
+    },
+    {
+      "team": "Ferrari",
+      "driver": "Lewis Hamilton",
+      "duration": 2.05,
+      "country": "AT",
+      "circuit": "Red Bull Ring",
+      "abbr": "AUT",
+      "event": "FORMULA 1 LENOVO AUSTRIAN GRAND PRIX 2026"
+    },
+    {
+      "team": "Ferrari",
+      "driver": "Lewis Hamilton",
+      "duration": 2.08,
+      "country": "AE",
+      "circuit": "Yas Marina Circuit",
+      "abbr": "ABU",
+      "event": "FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026"
+    },
+    {
+      "team": "Racing Bulls",
+      "driver": "Arvid Lindblad",
+      "duration": 2.08,
+      "country": "US",
+      "circuit": "Miami International Autodrome",
+      "abbr": "MIA",
+      "event": "FORMULA 1 CRYPTO.COM MIAMI GRAND PRIX 2026"
+    },
+    {
+      "team": "Mercedes",
+      "driver": "Andrea Kimi Antonelli",
+      "duration": 2.08,
+      "country": "HU",
+      "circuit": "Hungaroring",
+      "abbr": "HUN",
+      "event": "FORMULA 1 AWS HUNGARIAN GRAND PRIX 2026"
+    },
+    {
+      "team": "Racing Bulls",
+      "driver": "Liam Lawson",
+      "duration": 2.09,
+      "country": "AE",
+      "circuit": "Yas Marina Circuit",
+      "abbr": "ABU",
+      "event": "FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026"
+    }
+  ],
+  "standings": [
+    {
+      "team": "Mercedes",
+      "points": 397
+    },
+    {
+      "team": "Racing Bulls",
+      "points": 335
+    },
+    {
+      "team": "Audi",
+      "points": 319
+    },
+    {
+      "team": "Red Bull",
+      "points": 316
+    },
+    {
+      "team": "Ferrari",
+      "points": 291
+    },
+    {
+      "team": "Williams",
+      "points": 200
+    },
+    {
+      "team": "McLaren",
+      "points": 194
+    },
+    {
+      "team": "Aston Martin",
+      "points": 121
+    },
+    {
+      "team": "Alpine",
+      "points": 92
+    },
+    {
+      "team": "Cadillac",
+      "points": 30
+    },
+    {
+      "team": "Haas",
+      "points": 27
+    }
+  ]
+}

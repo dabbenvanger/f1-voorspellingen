@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F1 Voorspellingen · goede antwoorden</title>
+  <meta name="description" content="De goede antwoorden van onze jaarlijkse F1-voorspellingscompetitie, met bron per vraag en live tussenstand.">
+  <meta name="theme-color" content="#0b0b11">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 26 14 6h14L18 26z' fill='%23e10600'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,600;0,800;0,900;1,800;1,900&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#app">Naar de antwoorden</a>
+
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="#" aria-label="F1 Voorspellingen, naar het huidige seizoen">
+        <span class="brand-slash" aria-hidden="true"></span>
+        <span class="brand-text"><span class="brand-top">F1</span><span class="brand-main">Voorspellingen</span></span>
+      </a>
+      <nav class="seasons" aria-label="Seizoenen" id="season-nav"></nav>
+    </div>
+    <div class="bar-stripe" aria-hidden="true"></div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="foot">
+    <p>Live data: <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica-F1</a> (standen, uitslagen, kwalificatie, sprints) en <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a> (pitstoptijden). De bronlinks per vraag zijn leidend.</p>
+    <p>Geen officiële site van de Formule 1. Gemaakt voor onze eigen voorspellingscompetitie.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

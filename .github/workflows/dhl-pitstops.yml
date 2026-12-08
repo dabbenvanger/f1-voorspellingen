@@ -1,0 +1,30 @@
+name: DHL-pitstoptijden bijwerken
+
+on:
+  schedule:
+    - cron: "17 */3 * * *" # elke drie uur
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/fetch_dhl.py
+      - name: Wijzigingen opslaan
+        run: |
+          if git diff --quiet; then
+            echo "Niets nieuw."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dhl-pitstops.json
+          git commit -m "DHL-pitstoptijden bijgewerkt"
+          git push
