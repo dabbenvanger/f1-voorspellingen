@@ -92,7 +92,7 @@
       } catch (e) {
         if (e.final) throw e;
         // Een 429 komt zonder CORS-kop binnen en lijkt dan een netwerkfout: ook opnieuw proberen.
-        if (attempt >= 3) throw new Error(e.message === "Failed to fetch" ? "te veel verzoeken of geen verbinding" : e.message);
+        if (attempt >= 3) throw e;
         await sleep(1000 * 2 ** attempt);
       }
     }
@@ -303,8 +303,11 @@
     if (state.waiting) {
       return card(num, `<div class="empty">${esc(state.waiting)}</div>${sourceLinks(liveSources(year, num))}`, { i, wide });
     }
+    if (state.offline) {
+      return card(num, `<div class="empty offline" aria-label="Geen gegevens">—</div>${sourceLinks(liveSources(year, num))}`, { i, wide });
+    }
     if (state.error) {
-      return card(num, `<div class="error">Deze tussenstand kon niet geladen worden (${esc(state.error)}). Probeer later opnieuw of kijk bij de bron.</div>${sourceLinks(liveSources(year, num))}`, { i, wide });
+      return card(num, `<div class="error">Niet geladen</div>${sourceLinks(liveSources(year, num))}`, { i, wide });
     }
     const r = state.result;
     const label = state.finished ? `<div class="label answer-label">Goed antwoord</div>` : `<div class="label live-label">${esc(r.leadLabel || "Nu aan kop")}</div>`;
@@ -359,7 +362,6 @@
       `<div class="grid" id="live-grid">${nums.map((n, i) => liveCard(year, n, { loading: true }, i)).join("")}</div>` +
       groupBlock();
 
-    const grid = document.getElementById("live-grid");
     const put = (num, state) => {
       const el = document.getElementById(`vraag-${num}`);
       if (!el) return;
@@ -377,9 +379,10 @@
       ]);
     } catch (e) {
       const cd = year === configuredLive ? countdownHTML([]) : "";
-      document.getElementById("status").innerHTML = `${cd ? `<span class="status-round">${cd}</span>` : ""}<span class="status-round">Geen verbinding met de F1-data</span>`;
-      grid.insertAdjacentHTML("beforebegin", `<p class="error">De live data kon niet geladen worden (${esc(e.message)}). De bronlinks werken wel.</p>`);
-      nums.forEach((n) => put(n, { error: "geen verbinding" }));
+      console.error("F1-data:", e);
+      document.getElementById("status").innerHTML = `${cd ? `<span class="status-round">${cd}</span>` : ""}<span class="status-round">Geen verbinding met de F1-data</span>${refreshButton()}`;
+      bindRefresh(year);
+      nums.forEach((n) => put(n, { offline: true }));
       return;
     }
 
@@ -436,7 +439,13 @@
       <span class="status-round">${line}</span>
       ${next && !finished ? `<span>Volgende: ${esc(shortRace(next.raceName))}, ${esc(dateNL(next.date))}</span>` : ""}
       <span>Bijgewerkt ${timeNL(new Date())}</span>
-      <button class="btn" type="button" id="refresh">Ververs</button>`;
+      ${refreshButton()}`;
+    bindRefresh(year);
+  }
+
+  const refreshButton = () => `<button class="btn" type="button" id="refresh">Ververs</button>`;
+
+  function bindRefresh(year) {
     document.getElementById("refresh").addEventListener("click", () => {
       Object.keys(sessionStorage).filter((k) => k.startsWith("f1v:")).forEach((k) => sessionStorage.removeItem(k));
       renderLive(year);

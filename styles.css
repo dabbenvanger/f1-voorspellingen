@@ -295,6 +295,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 16px 48px; outline: non
   padding: 14px; background: rgba(255,255,255,0.025);
   color: var(--muted); font-size: 15px; font-style: italic;
 }
+.empty.offline { font-style: normal; opacity: 0.5; }
 .hint {
   font-size: 14px; color: var(--muted);
   border-left: 2px solid var(--gold); padding: 4px 0 4px 10px;
