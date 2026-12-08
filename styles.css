@@ -80,12 +80,8 @@ a { color: inherit; }
 }
 
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand-mark { display: flex; align-items: center; }
-.brand-slash {
-  width: 22px; height: 32px; background: var(--red);
-  clip-path: polygon(45% 0, 100% 0, 55% 100%, 0 100%);
-}
-.brand-slash.white { width: 12px; margin-left: -3px; background: #fff; }
+/* Zelfde vorm als het site icon (assets/icon.svg), dus dezelfde hoek voor beide strepen. */
+.brand-mark { display: block; width: 33px; height: 32px; flex: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
 .brand-top {
   font-family: var(--display); font-weight: 900; font-style: italic;
