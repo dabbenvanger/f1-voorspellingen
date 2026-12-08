@@ -54,6 +54,10 @@ DHL publiceert de pitstoptijden als JSON, maar staat niet toe dat een browser di
 
 Let op: GitHub zet geplande Actions uit in een repository waar 60 dagen niets gebeurt. Start hem in maart dan één keer met de hand.
 
+## Na een wijziging
+
+Verhoog in `index.html` het nummer achter `?v=` bij `styles.css`, `data.js` en `app.js`. Dan laden telefoons de nieuwe versie meteen en niet pas na tien minuten.
+
 ## Lokaal bekijken
 
 ```powershell
