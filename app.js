@@ -376,7 +376,8 @@
         jolpicaRaces(`/${year}/results.json`, "Results")
       ]);
     } catch (e) {
-      document.getElementById("status").innerHTML = `<span class="status-round">Geen verbinding met de F1-data</span>`;
+      const cd = year === configuredLive ? countdownHTML([]) : "";
+      document.getElementById("status").innerHTML = `${cd ? `<span class="status-round">${cd}</span>` : ""}<span class="status-round">Geen verbinding met de F1-data</span>`;
       grid.insertAdjacentHTML("beforebegin", `<p class="error">De live data kon niet geladen worden (${esc(e.message)}). De bronlinks werken wel.</p>`);
       nums.forEach((n) => put(n, { error: "geen verbinding" }));
       return;
@@ -427,7 +428,7 @@
     const el = document.getElementById("status");
     if (!el) return;
     let line;
-    if (!lastRace) line = totalRounds ? `<b>0</b> van ${totalRounds} races` : "Kalender nog niet bekend";
+    if (!lastRace) line = countdownHTML(calendar) || (totalRounds ? `<b>0</b> van ${totalRounds} races` : "Kalender nog niet bekend");
     else if (finished) line = `<b>Eindstand</b> · alle ${totalRounds} races`;
     else line = `Na race <b>${lastRace.round}</b> van ${totalRounds || "?"} · ${esc(shortRace(lastRace.raceName))}`;
     const next = calendar.find((r) => Number(r.round) > (lastRace ? lastRace.round : 0));
@@ -440,6 +441,19 @@
       Object.keys(sessionStorage).filter((k) => k.startsWith("f1v:")).forEach((k) => sessionStorage.removeItem(k));
       renderLive(year);
     });
+  }
+
+  // Dagen tot de eerste vrije training van het seizoen (reserve: firstWeekend in data.js).
+  function countdownHTML(calendar) {
+    const first = calendar[0];
+    const iso = first ? (first.FirstPractice?.date || first.date) : D.seasons[configuredLive].firstWeekend;
+    if (!iso) return "";
+    const [y, m, d] = iso.split("-").map(Number);
+    const now = new Date();
+    const days = Math.round((new Date(y, m - 1, d) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    if (days < 0) return "";
+    if (days === 0) return "<b>Vandaag</b> begint het raceweekend";
+    return `Nog <b>${days}</b> ${days === 1 ? "dag" : "dagen"}`;
   }
 
   function scheduleRefresh(year) {

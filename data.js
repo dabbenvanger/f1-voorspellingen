@@ -41,6 +41,7 @@ window.F1DATA = {
   seasons: {
     2027: {
       live: true,
+      firstWeekend: "2027-03-12", // Bahrein, eerste vrije training; reserve als de kalender niet laadt
       questions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
       sources: {
         1: [{ label: "Stand coureurs · formula1.com", url: "https://www.formula1.com/en/results/2027/drivers" }],
