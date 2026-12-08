@@ -12,7 +12,7 @@
   --line-strong: rgba(255, 255, 255, 0.16);
   --text: #f4f4f6;
   --muted: #9b9bab;
-  --dim: #6b6b7b;
+  --dim: #8a8a9b;
   --red: #e10600;
   --red-deep: #9e0400;
   --gold: #ffcc33;
@@ -80,10 +80,12 @@ a { color: inherit; }
 }
 
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-mark { display: flex; align-items: center; }
 .brand-slash {
-  width: 26px; height: 34px; background: var(--red);
+  width: 22px; height: 32px; background: var(--red);
   clip-path: polygon(45% 0, 100% 0, 55% 100%, 0 100%);
 }
+.brand-slash.white { width: 12px; margin-left: -3px; background: #fff; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
 .brand-top {
   font-family: var(--display); font-weight: 900; font-style: italic;

@@ -12,6 +12,7 @@ Statische website met de goede antwoorden van onze jaarlijkse F1-voorspellingsco
 | `app.js` | Tonen van de antwoorden en ophalen van de live data |
 | `data/dhl-pitstops.json` | Officiële pitstoptijden van DHL, bijgewerkt door de GitHub Action |
 | `scripts/fetch_dhl.py` | Haalt de DHL-tijden op |
+| `assets/` | Site icon en social card; bronnen in `assets/src/`, opnieuw maken met `python scripts/render_assets.py` (Windows, Edge) |
 | `.github/workflows/dhl-pitstops.yml` | Draait het script elke drie uur |
 
 ## Live data (2027)
