@@ -380,7 +380,7 @@
     } catch (e) {
       const cd = year === configuredLive ? countdownHTML([]) : "";
       console.error("F1-data:", e);
-      document.getElementById("status").innerHTML = `${cd ? `<span class="status-round">${cd}</span>` : ""}<span class="status-round">Geen verbinding met de F1-data</span>${refreshButton()}`;
+      document.getElementById("status").innerHTML = `${cd ? `<span class="status-round">${cd}</span>` : ""}<span class="status-offline">Tijdelijk geen verbinding met de F1-data</span>${refreshButton()}`;
       bindRefresh(year);
       nums.forEach((n) => put(n, { offline: true }));
       return;
