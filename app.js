@@ -394,7 +394,9 @@
 
     if (!lastDone) {
       const first = calendar[0];
-      const wait = first ? `Wacht op de eerste race: ${shortRace(first.raceName)}, ${dateNL(first.date)}.` : "Wacht op de eerste race. De kalender staat nog niet in de database.";
+      const fb = year === configuredLive ? cfg.firstRace : null;
+      const wait = first ? `Wacht op de eerste race: ${shortRace(first.raceName)}, ${dateNL(first.date)}.`
+        : fb ? `Wacht op de eerste race: ${fb.name}, ${dateNL(fb.date)}.` : "Wacht op de eerste race.";
       nums.forEach((n) => put(n, { waiting: wait }));
       scheduleRefresh(year);
       return;
@@ -452,10 +454,10 @@
     });
   }
 
-  // Dagen tot de eerste vrije training van het seizoen (reserve: firstWeekend in data.js).
+  // Dagen tot de eerste vrije training van het seizoen (reserve: firstRace in data.js).
   function countdownHTML(calendar) {
     const first = calendar[0];
-    const iso = first ? (first.FirstPractice?.date || first.date) : D.seasons[configuredLive].firstWeekend;
+    const iso = first ? (first.FirstPractice?.date || first.date) : D.seasons[configuredLive].firstRace?.practice;
     if (!iso) return "";
     const [y, m, d] = iso.split("-").map(Number);
     const now = new Date();
