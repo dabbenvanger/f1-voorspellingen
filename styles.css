@@ -239,7 +239,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 16px 48px; outline: non
 .row {
   --team: #888;
   position: relative;
-  display: grid; grid-template-columns: 6px auto minmax(0, 1fr) auto; align-items: center; gap: 0 12px;
+  display: grid; grid-template-columns: 6px auto 1fr auto; align-items: center; gap: 0 12px;
   background: var(--panel-2);
   padding: 8px 12px 8px 0;
   min-height: 52px;
@@ -253,14 +253,16 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 16px 48px; outline: non
   line-height: 1;
 }
 .row .who { min-width: 0; line-height: 1.15; }
-.row .name { font-weight: 700; font-size: 16px; display: block; overflow-wrap: anywhere; }
+/* Namen breken alleen tussen woorden; het detail rechts mag over twee regels. */
+.row .name { font-weight: 700; font-size: 16px; display: block; overflow-wrap: normal; word-break: normal; hyphens: none; }
 .row .team { font-size: 13.5px; color: var(--muted); display: block; }
 .row .detail {
   font-family: var(--display); font-weight: 800; font-size: 14px; color: var(--text);
   text-align: right;
-  max-width: 9.5em;
+  max-width: 6.5em;
+  line-height: 1.2;
 }
-.row.no-code { grid-template-columns: 6px minmax(0, 1fr) auto; }
+.row.no-code { grid-template-columns: 6px 1fr auto; }
 .row.big { min-height: 64px; }
 .row.big .code { font-size: 32px; }
 .row.big .name { font-size: 18px; }
