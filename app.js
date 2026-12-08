@@ -203,11 +203,10 @@
 
   function groupBlock() {
     const nums = D.groupQuestions;
-    const titles = nums.map((n) => D.questions[n].title.replace(/\?$/, "").replace(/^Wie is de |^Wat is je /, "")).join(", ");
     return `
       <aside class="group">
         <div class="qnums" aria-hidden="true">${nums.map((n) => `<span>${n}</span>`).join("")}</div>
-        <p><strong>Vragen ${nums[0]} t/m ${nums[nums.length - 1]}</strong> (${esc(titles)}) beslissen we samen. Die staan niet op deze site.</p>
+        <p><strong>Vragen ${nums[0]} t/m ${nums[nums.length - 1]}</strong> beslissen we samen.</p>
       </aside>`;
   }
 
@@ -218,7 +217,7 @@
         <div>
           <div class="hero-kicker">${tagHTML}</div>
           <h1>${title}</h1>
-          <p class="hero-sub">${sub}</p>
+          ${sub ? `<p class="hero-sub">${sub}</p>` : ""}
         </div>
         <div class="status" id="status">${statusHTML}</div>
       </section>`;
@@ -280,10 +279,7 @@
         year,
         tagHTML: `<span class="tag done">Seizoen afgerond</span><span>${nums.length} vragen</span>`,
         title: `Seizoen <em>${year}</em>`,
-        sub:
-          (asked.length < nums.length
-            ? `In ${year} deden vraag ${join(asked)} mee. De andere vragen van nu staan er ook bij, met het antwoord dat toen goed was geweest. `
-            : `De goede antwoorden op vraag ${join(nums)}. `) + "Bij elke vraag staat de ranglijst of het bericht waar het antwoord vandaan komt."
+        sub: asked.length < nums.length ? `In ${year} deden vraag ${join(asked)} mee.` : ""
       }) +
       `<div class="grid">${cards}</div>` +
       groupBlock();
@@ -357,7 +353,7 @@
         year,
         tagHTML: `<span class="tag"><span class="live-dot" aria-hidden="true"></span>Live</span><span>${preview ? "voorbeeld met seizoen " + year : nums.length + " vragen"}</span>`,
         title: `Seizoen <em>${year}</em>`,
-        sub: `De tussenstand per vraag, rechtstreeks uit de uitslagen. Na de laatste race is dit het goede antwoord. Klik op een bron om de ranglijst zelf te checken.`,
+        sub: "Tussenstand per vraag. Na de laatste race is dit het goede antwoord.",
         statusHTML: `<span class="status-round">Gegevens laden…</span>`
       }) +
       `<div class="grid" id="live-grid">${nums.map((n, i) => liveCard(year, n, { loading: true }, i)).join("")}</div>` +
@@ -501,7 +497,7 @@
         ? same.map((r, k) => answerRow({ ...r, detail: `P${r.now}` }, { big: true, i: k })).join("")
         : noneRow("Op dit moment niemand", `geen coureur staat op zijn plek van ${year - 1}`),
       hint: close.length ? `Eén plek ernaast: ${close.map((r) => `<b>${esc(r.code)}</b> P${r.now} (was P${r.was})`).join(", ")}.` : "",
-      note: `Vergelijkt de huidige stand met de eindstand van ${year - 1}. Rookies tellen niet mee.`,
+      note: "Rookies tellen niet mee.",
       api: `${JOLPICA}/${year}/driverStandings.json`
     };
   }
@@ -545,7 +541,7 @@
       leadHTML: leadersHTML(rows, (r) => `${r.n}× uitgevallen`, "Nog niemand uitgevallen"),
       towerLabel: `Uitvallers · ${results.length} Grands Prix`,
       towerHTML: tower(rows),
-      note: "Telt Grands Prix waarin een coureur startte maar niet finishte. Niet starten, diskwalificatie en sprints tellen niet mee.",
+      note: "Alleen Grands Prix. Niet starten en diskwalificatie tellen niet.",
       api: `${JOLPICA}/${year}/results.json`
     };
   }
@@ -580,7 +576,6 @@
         .join(""),
       towerLabel: "Beste inhaalraces",
       towerHTML: tower(rows),
-      note: "Startplek min eindplaats in één race, volgens de startplek in de uitslagen. Ook een start uit de pitstraat telt met de startplek die daar staat.",
       api: `${JOLPICA}/${year}/results.json`
     };
   }
@@ -610,7 +605,7 @@
       leadHTML: firsts.length
         ? firsts.map((f, k) => answerRow({ ...f, detail: `${f.race} · ${dateNL(f.date)}` }, { big: true, i: k })).join("")
         : noneRow("Nog niemand", "alle winnaars hadden al eerder gewonnen"),
-      hint: others.length ? `Ook gewonnen dit jaar, maar niet voor het eerst: ${others.map((o) => `<b>${esc(o.code)}</b>`).join(", ")}.` : "",
+      hint: others.length ? `Andere winnaars: ${others.map((o) => `<b>${esc(o.code)}</b>`).join(", ")}.` : "",
       api: `${JOLPICA}/${year}/results/1.json`
     };
   }
@@ -658,7 +653,6 @@
       return { team: id, teamName: st.team, pos, lead: st.duration === stops[0].duration, label: `${team(id, st.team).name} · ${st.driver}, ${dhlRace(st)}`, value: fmt(st.duration), st };
     });
     const leads = rows.filter((r) => r.lead);
-    const top = dhl.standings && dhl.standings[0];
     const when = dhl.fetchedAt ? new Date(dhl.fetchedAt).toLocaleString("nl-NL", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
     return {
       leadHTML: leads
@@ -666,7 +660,7 @@
         .join(""),
       towerLabel: "Snelste stop per team · DHL",
       towerHTML: tower(rows, { teamOnly: true }),
-      note: `Officiële tijden van DHL${when ? ", opgehaald " + when : ""}.` + (top ? ` In de DHL-prijs zelf (punten per race) staat ${team(teamIdByName(top.team), top.team).name} bovenaan.` : ""),
+      note: when ? `DHL, bijgewerkt ${when}.` : "",
       api: "data/dhl-pitstops.json"
     };
   }
@@ -705,7 +699,7 @@
 
     const list = [...perTeam.values()].sort((a, b) => a.time - b.time || a.date.localeCompare(b.date));
     if (!list.length) {
-      return { leadHTML: noneRow("Nog geen pitstoptijden", "OpenF1 heeft nog geen stilstandtijden"), note: "Bekijk de officiële lijst van DHL via de bron." };
+      return { leadHTML: noneRow("Nog geen pitstoptijden", "OpenF1 heeft nog geen stilstandtijden"), note: "" };
     }
     const fmt = (t) => `${t.toFixed(1).replace(".", ",")} s`;
     let pos = 0, prev = null;
@@ -721,7 +715,7 @@
       towerLabel: "Snelste stop per team",
       towerHTML: tower(rows, { teamOnly: true }),
       leadLabel: "Indicatie",
-      note: "De DHL-tijden zijn nog niet binnen. Dit is een indicatie uit OpenF1, in tienden van seconden. Het eindoordeel komt van DHL.",
+      note: "Nog geen DHL-tijden; indicatie uit OpenF1.",
       api: `${OPENF1}/pit?date>=${year}-01-01&date<${year + 1}-01-01&stop_duration<4`
     };
   }
@@ -745,7 +739,7 @@
       const parts = [];
       if (missing.length) parts.push(`Niet aan de start in de laatste race: ${missing.join(", ")}.`);
       if (moved.length) parts.push(`Teamwissel: ${moved.join(", ")}.`);
-      if (parts.length) hint = parts.join(" ") + " Check of het om een blessure of om een ontslag gaat.";
+      if (parts.length) hint = parts.join(" ");
     }
 
     return {
@@ -753,8 +747,7 @@
       leadHTML: manual.length
         ? manual.map((m, k) => answerRow(m, { big: true, i: k })).join("")
         : noneRow("Nog niemand", "geen coureur ontslagen of vervangen"),
-      hint,
-      note: "Dit antwoord vullen we met de hand in, want een ontslag staat niet in de uitslagen."
+      hint
     };
   }
 
